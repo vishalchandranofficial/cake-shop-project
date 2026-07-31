@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{% static 'orders/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>{{ title }}</h1>
+    </header>
+
+    <main>
+        <form id="order-form" method="post" novalidate>
+            {% csrf_token %}
+
+            <label for="id_customer_name">Customer Name</label>
+            {{ form.customer_name }}
+
+            <label for="id_cake_type">Cake Type</label>
+            {{ form.cake_type }}
+
+            <label for="id_delivery_date">Delivery Date</label>
+            {{ form.delivery_date }}
+
+            <label for="id_phone">Phone Number</label>
+            {{ form.phone }}
+
+            <span id="form-error" class="error-text"></span>
+
+            <button type="submit" class="btn">Save Order</button>
+            <a href="{% url 'order_list' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Ziuke Infotech (OPC) Private Limited</p>
+    </footer>
+
+    <script src="{% static 'orders/script.js' %}"></script>
+</body>
+</html>

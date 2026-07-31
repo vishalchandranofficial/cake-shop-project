@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cake Shop Order Record System</title>
+    <link rel="stylesheet" href="{% static 'orders/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>Cake Shop Order Record System</h1>
+    </header>
+
+    <main>
+        <p class="welcome">
+            Welcome to the Cake Shop Order Record System! This application helps our
+            cake shop keep track of every customer order — from the customer's name
+            and the type of cake ordered, to the delivery date and contact number.
+            Use the buttons below to add a new order or view all existing orders.
+        </p>
+
+        <div class="button-group">
+            <a href="{% url 'order_create' %}" class="btn">Add Order</a>
+            <a href="{% url 'order_list' %}" class="btn">View Orders</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Ziuke Infotech (OPC) Private Limited</p>
+    </footer>
+
+    <script src="{% static 'orders/script.js' %}"></script>
+</body>
+</html>

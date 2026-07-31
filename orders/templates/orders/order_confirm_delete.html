@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Order</title>
+    <link rel="stylesheet" href="{% static 'orders/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>Delete Order</h1>
+    </header>
+
+    <main>
+        <p>Are you sure you want to delete the order for
+            <strong>{{ order.customer_name }}</strong> ({{ order.cake_type }})?</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn">Yes, Delete</button>
+            <a href="{% url 'order_list' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Ziuke Infotech (OPC) Private Limited</p>
+    </footer>
+
+</body>
+</html>
