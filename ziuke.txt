@@ -1,0 +1,8 @@
+zuike comments
+
+There is no option for the Admin to add products. 
+Both the Admin and User currently have the same dashboard. 
+The Admin should have a separate dashboard with the option to add, edit, and delete products, 
+while Users should only be able to view and order products
+
+before pushing changes to git run "git pull" command.
